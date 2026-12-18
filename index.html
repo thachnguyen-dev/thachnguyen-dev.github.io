@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nguyen Ngoc Thach · Unity Developer</title>
-<meta name="description" content="Portfolio of Nguyen Ngoc Thach, a Unity game developer from Da Nang, Vietnam, with three solo-made mobile games and an offline 2D animation tool.">
+<meta name="description" content="Portfolio of Nguyen Ngoc Thach, a Unity game developer from Da Nang, Vietnam, with three solo-made mobile games and Qwen Studio, a desktop tool for game art.">
 <meta property="og:title" content="Nguyen Ngoc Thach · Unity Developer">
-<meta property="og:description" content="Three solo-made Unity games for Android and iOS, and AnimGen, an offline 2D animation tool.">
+<meta property="og:description" content="Three solo-made Unity games for Android and iOS, and Qwen Studio, a desktop tool for game art, animation and VFX.">
 <meta property="og:image" content="cd-cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -124,16 +124,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-
 .side dd { margin: 0; }
 .links { display: flex; flex-wrap: wrap; gap: 8px; }
 
-/* AnimGen */
-.tool-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+/* Qwen Studio */
+.tool-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .tool-grid figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: grid; }
-.tool-grid figure.dark { background: #000; }
+.tool-grid figure.dark { background: #282c38; }
 .tool-grid img { width: 100%; height: 100%; object-fit: contain; max-height: 320px; }
 .tool-grid figcaption { font: 400 0.76rem/1.4 var(--mono); color: var(--muted); padding: 10px 12px; border-top: 1px solid var(--line); background: var(--surface); }
-.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-.steps li { counter-increment: s; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 0.88rem; line-height: 1.45; }
-.steps li::before { content: "Step " counter(s); display: block; font: 500 0.72rem/1 var(--mono); color: var(--muted); margin-bottom: 6px; }
-.steps b { display: block; margin-bottom: 2px; }
 
 /* Skills */
 .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
@@ -151,14 +147,12 @@ footer { padding-block: 32px 48px; font: 400 0.78rem/1.5 var(--mono); color: var
 
 @media (max-width: 860px) {
   .body-cols, .about { grid-template-columns: minmax(0, 1fr); }
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .skills { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts div { border-right: 0; padding-left: 0; padding-bottom: 12px; }
-  .tool-grid { grid-template-columns: minmax(0, 1fr); }
-  .steps { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }
 </style>
@@ -170,7 +164,7 @@ footer { padding-block: 32px 48px; font: 400 0.78rem/1.5 var(--mono); color: var
   <span>thachnguyen-dev · Da Nang, VN</span>
   <nav aria-label="Sections">
     <a href="#games">Games</a>
-    <a href="#animgen">AnimGen</a>
+    <a href="#qwen-studio">Qwen Studio</a>
     <a href="#skills">Skills</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -179,12 +173,12 @@ footer { padding-block: 32px 48px; font: 400 0.78rem/1.5 var(--mono); color: var
 <section class="hero">
   <h1>Nguyen Ngoc Thach</h1>
   <p class="role">Unity developer who <span class="mark">ships whole games alone</span>, from the first script to the store page.</p>
-  <p class="lede">I study Game Development at VTC Academy (graduating December 2027). In my spare time I have built and published three mobile games and a desktop animation tool. I am looking for a Unity Developer role or internship where I can learn from an experienced team.</p>
+  <p class="lede">I study Game Development at VTC Academy (graduating December 2027). In my spare time I have built and published three mobile games and Qwen Studio, a desktop tool for making game art. I am looking for a Unity Developer role or internship where I can learn from an experienced team.</p>
   <div class="facts">
     <div><b>3</b><span>games built solo<br>for Android and iOS</span></div>
     <div><b>~700</b><span>automated tests<br>across the three games</span></div>
     <div><b>~80k</b><span>lines of C#<br>across the three games</span></div>
-    <div><b>1</b><span>animation tool<br>for my own pipeline</span></div>
+    <div><b>1</b><span>desktop art tool<br>for my own pipeline</span></div>
   </div>
   <div class="cta">
     <a class="btn solid" href="#games">See the games</a>
@@ -337,33 +331,27 @@ footer { padding-block: 32px 48px; font: 400 0.78rem/1.5 var(--mono); color: var
   </article>
 </section>
 
-<section class="section" id="animgen">
+<section class="section" id="qwen-studio">
   <p class="eyebrow">Tools</p>
-  <h2>AnimGen: one character image in, Unity sprite sheets out</h2>
+  <h2>Qwen Studio: AI and hand drawing in one game art app</h2>
   <div class="body-cols" style="margin-bottom:24px">
     <div>
-      <p style="margin-top:0;max-width:62ch">Character animation was the slowest part of making games alone. AI tools that redraw every frame change the face, armour and colours between frames, and their result arrives all at once. AnimGen does the opposite: it cuts the original art into layered body parts, rigs them to an 18-point skeleton and poses them like a puppet, so every frame keeps the original pixels. The user checks and corrects the result after every step.</p>
+      <p style="margin-top:0;max-width:62ch">Qwen Studio is a desktop app I built to speed up my own game art pipeline. It creates and edits images by combining AI with hand drawing, and turns a single character image into animations and visual effects.</p>
     </div>
     <div class="side">
       <dl>
-        <dt>Stack</dt><dd>C# / WPF (.NET 9) app, Python backend over a token-protected local API</dd>
-        <dt>Models</dt><dd>DWPose, SAM 2, BiRefNet, SDXL + ControlNet, all offline on an 8 GB laptop GPU</dd>
-        <dt>Tests</dt><dd>148 (pytest)</dd>
+        <dt>Features</dt><dd>Image generation, image editing, animation, VFX</dd>
+        <dt>Status</dt><dd>Personal project; source code is not public</dd>
       </dl>
-      <div class="links"><a class="btn" href="https://github.com/thachnguyen-dev/animgen" target="_blank" rel="noopener">Source code</a></div>
+      <div class="links"><a class="btn" href="https://github.com/thachnguyen-dev" target="_blank" rel="noopener">More on GitHub</a></div>
     </div>
   </div>
   <div class="tool-grid">
-    <figure class="dark"><img src="animgen-walk.gif" alt="Animated knight walk cycle generated by AnimGen" loading="lazy"><figcaption>Output: an 8-frame walk cycle from one image</figcaption></figure>
-    <figure><img src="animgen-part-map.jpg" alt="Part map splitting a knight into body-part layers" loading="lazy"><figcaption>Step 2: the part map, one colour per rig layer</figcaption></figure>
+    <figure><img src="https://raw.githubusercontent.com/thachnguyen-dev/thachnguyen-dev/main/assets/character.png" alt="Original character: a girl with a brown ponytail, red jacket and boots" loading="lazy"><figcaption>Input: the original character</figcaption></figure>
+    <figure class="dark"><img src="https://raw.githubusercontent.com/thachnguyen-dev/thachnguyen-dev/main/assets/walk.gif" alt="The same character in a walk animation" loading="lazy"><figcaption>Animation: walk</figcaption></figure>
+    <figure class="dark"><img src="https://raw.githubusercontent.com/thachnguyen-dev/thachnguyen-dev/main/assets/cast-lightning.gif" alt="The character casting a lightning strike" loading="lazy"><figcaption>VFX: lightning strike</figcaption></figure>
+    <figure class="dark"><img src="https://raw.githubusercontent.com/thachnguyen-dev/thachnguyen-dev/main/assets/idle-magic.gif" alt="The character in front of a purple magic circle" loading="lazy"><figcaption>VFX: magic aura</figcaption></figure>
   </div>
-  <ol class="steps" style="margin-top:16px">
-    <li><b>Character</b>Background removed, skeleton and view detected. Drag joints to fix them.</li>
-    <li><b>Part map</b>Body parts split into layers; hidden sections rebuilt.</li>
-    <li><b>Animation</b>Pick one of 20+ templates or pose your own in the pose editor.</li>
-    <li><b>Generate</b>8 frames in seconds, with an optional AI finishing pass.</li>
-    <li><b>Export</b>Transparent PNG frames and a 1 × 8 sprite sheet for Unity.</li>
-  </ol>
 </section>
 
 <section class="section" id="skills">
@@ -372,11 +360,11 @@ footer { padding-block: 32px 48px; font: 400 0.78rem/1.5 var(--mono); color: var
   <div class="skills">
     <div>
       <h3>Engine and code</h3>
-      <div class="tags"><span>Unity 6</span><span>C#</span><span>URP</span><span>Netcode for GameObjects</span><span>Unity Relay</span><span>NavMesh</span><span>2D physics</span><span>Editor tools</span><span>Unity Test Framework</span><span>Python</span><span>WPF</span></div>
+      <div class="tags"><span>Unity 6</span><span>Cocos Creator</span><span>C#</span><span>URP shaders</span><span>Netcode for GameObjects</span><span>Unity Relay</span><span>NavMesh AI</span><span>2D physics</span><span>Custom editor tools</span><span>Unity Test Framework</span><span>Python</span><span>WPF</span></div>
     </div>
     <div>
       <h3>Art and animation</h3>
-      <div class="tags"><span>Blender</span><span>Adobe tools</span><span>Procedural art in code</span><span>Sprite sheets</span><span>Procedural animation</span></div>
+      <div class="tags"><span>Blender</span><span>Adobe tools</span><span>Procedural art in code</span><span>2D sprite animation</span><span>Procedural animation</span></div>
     </div>
     <div>
       <h3>Shipping</h3>
