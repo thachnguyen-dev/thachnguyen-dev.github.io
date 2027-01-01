@@ -127,8 +127,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-
 /* Qwen Studio */
 .tool-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .tool-grid figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: grid; }
-.tool-grid figure.dark { background: #282c38; }
-.tool-grid img { width: 100%; height: 100%; object-fit: contain; max-height: 320px; }
+.tool-grid img, .tool-grid video { width: 100%; height: 100%; object-fit: contain; max-height: 320px; }
 .tool-grid figcaption { font: 400 0.76rem/1.4 var(--mono); color: var(--muted); padding: 10px 12px; border-top: 1px solid var(--line); background: var(--surface); }
 
 /* Skills */
@@ -350,10 +349,10 @@ footer { padding-block: 32px 48px; font: 400 0.78rem/1.5 var(--mono); color: var
     </div>
   </div>
   <div class="tool-grid">
-    <figure><img src="https://raw.githubusercontent.com/thachnguyen-dev/thachnguyen-dev/main/assets/character.png" alt="Original character: a girl with a brown ponytail, red jacket and boots" loading="lazy"><figcaption>Input: the original character</figcaption></figure>
-    <figure class="dark"><img src="https://raw.githubusercontent.com/thachnguyen-dev/thachnguyen-dev/main/assets/walk.gif" alt="The same character in a walk animation" loading="lazy"><figcaption>Animation: walk</figcaption></figure>
-    <figure class="dark"><img src="https://raw.githubusercontent.com/thachnguyen-dev/thachnguyen-dev/main/assets/cast-lightning.gif" alt="The character casting a lightning strike" loading="lazy"><figcaption>VFX: lightning strike</figcaption></figure>
-    <figure class="dark"><img src="https://raw.githubusercontent.com/thachnguyen-dev/thachnguyen-dev/main/assets/idle-magic.gif" alt="The character in front of a purple magic circle" loading="lazy"><figcaption>VFX: magic aura</figcaption></figure>
+    <figure><video src="qwen-character.mp4" autoplay loop muted playsinline aria-label="Original character: a girl with silver hair, a blue hoodie, black shorts and brown boots"></video><figcaption>Input: the original character</figcaption></figure>
+    <figure><img src="qwen-wave-sheet.jpg" alt="Six frames of the same character waving" loading="lazy"><figcaption>Sprite sheet: wave</figcaption></figure>
+    <figure><video src="qwen-run.mp4" autoplay loop muted playsinline aria-label="The same character in a run animation"></video><figcaption>Animation: run</figcaption></figure>
+    <figure><img src="qwen-run-sheet.jpg" alt="Fourteen frames of the run cycle" loading="lazy"><figcaption>Sprite sheet: run, 14 frames</figcaption></figure>
   </div>
 </section>
 
